@@ -1,1 +1,5 @@
 cosas/
+
+venv/
+
+__pycache__
