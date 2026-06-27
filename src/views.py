@@ -3,6 +3,7 @@ from tkinter import ttk, messagebox
 from typing import List, Dict, Any
 from controllers import AppController
 import config
+from utils import ThemeManager
 
 class MainWindow:
     def __init__(self, root: tk.Tk, controller: AppController):
@@ -11,6 +12,8 @@ class MainWindow:
         self.current_table = None
         self.setup_ui()
         self.show_start_frame()
+        ThemeManager.configure_ttk_styles()
+        ThemeManager.apply_theme_to_widget(self.root)
 
     def setup_ui(self):
         self.root.title("Sistema de Gestion de Bases de Datos")
@@ -29,8 +32,25 @@ class MainWindow:
         )
         self.status_label.pack(side=tk.LEFT)
 
+        self.theme_btn = ttk.Button(
+            self.status_frame,
+            text="Modo Oscuro",
+            command=self.toggle_theme,
+            width=15
+        )
+        self.theme_btn.pack(side=tk.RIGHT, padx=5)
+
         self.content_frame = ttk.Frame(self.main_container)
         self.content_frame.pack(fill=tk.BOTH, expand=True)
+
+    def toggle_theme(self):
+        theme = ThemeManager.toggle_theme()
+        ThemeManager.configure_ttk_styles()
+        ThemeManager.apply_theme_to_all_windows(self.root)
+        if theme == "dark":
+            self.theme_btn.config(text="Modo Claro")
+        else:
+            self.theme_btn.config(text="Modo Oscuro")
 
     def update_status(self):
         if self.controller.is_connected():
@@ -149,11 +169,16 @@ class MainWindow:
         scrollbar = ttk.Scrollbar(table_frame)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
+        colors = ThemeManager.get_colors()
         self.table_listbox = tk.Listbox(
             table_frame,
             yscrollcommand=scrollbar.set,
             height=20,
-            font=('Arial', 10)
+            font=('Arial', 10),
+            bg=colors["listbox_bg"],
+            fg=colors["listbox_fg"],
+            selectbackground=colors["selectbg"],
+            selectforeground=colors["selectfg"]
         )
         self.table_listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.config(command=self.table_listbox.yview)
@@ -286,6 +311,7 @@ class MainWindow:
         dialog.transient(self.root)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="30")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -333,6 +359,7 @@ class MainWindow:
         dialog.transient(self.root)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="20")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -345,7 +372,17 @@ class MainWindow:
         scrollbar = ttk.Scrollbar(listbox_frame)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
-        listbox = tk.Listbox(listbox_frame, yscrollcommand=scrollbar.set, height=8, font=('Arial', 10))
+        colors = ThemeManager.get_colors()
+        listbox = tk.Listbox(
+            listbox_frame,
+            yscrollcommand=scrollbar.set,
+            height=8,
+            font=('Arial', 10),
+            bg=colors["listbox_bg"],
+            fg=colors["listbox_fg"],
+            selectbackground=colors["selectbg"],
+            selectforeground=colors["selectfg"]
+        )
         listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         scrollbar.config(command=listbox.yview)
 
@@ -382,6 +419,7 @@ class MainWindow:
         dialog.transient(self.root)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="25")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -466,6 +504,7 @@ class MainWindow:
         dialog.transient(self.root)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="15")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -548,6 +587,7 @@ class MainWindow:
         dialog.transient(parent_dialog)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="25")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -646,6 +686,7 @@ class MainWindow:
         dialog.transient(parent_dialog)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="25")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -701,6 +742,7 @@ class MainWindow:
         dialog.transient(parent_dialog)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="25")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -751,6 +793,7 @@ class MainWindow:
         dialog.transient(self.root)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="20")
         frame.pack(fill=tk.BOTH, expand=True)
@@ -841,6 +884,7 @@ class MainWindow:
         dialog.transient(self.root)
         dialog.grab_set()
         dialog.focus()
+        ThemeManager.apply_theme_to_widget(dialog)
 
         frame = ttk.Frame(dialog, padding="20")
         frame.pack(fill=tk.BOTH, expand=True)
