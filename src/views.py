@@ -43,7 +43,7 @@ class MainWindow:
             button_frame,
             text="Crear Base de Datos",
             command=self.show_create_database_dialog,
-            width=20
+            width=30
         )
         create_db_btn.pack(pady=5)
         
@@ -51,7 +51,7 @@ class MainWindow:
             button_frame,
             text="Abrir Base de Datos Existente",
             command=self.show_open_database_dialog,
-            width=20
+            width=30
         )
         existing_db_btn.pack(pady=5)
         

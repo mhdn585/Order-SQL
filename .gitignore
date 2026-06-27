@@ -1,5 +1,5 @@
 cosas/
 
-venv/
-
-__pycache__
+src/venv/
+src/**/__pycache__/
+**/__pycache__/
