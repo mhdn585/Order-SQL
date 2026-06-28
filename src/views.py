@@ -402,7 +402,6 @@ class MainWindow:
                 return
             db_name = listbox.get(selection[0])
             if self.controller.switch_database(db_name):
-                messagebox.showinfo("Exito", f"Base de datos '{db_name}' abierta")
                 dialog.destroy()
                 self.update_status()
                 self.show_management_frame()

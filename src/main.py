@@ -9,6 +9,7 @@ def main():
     root.title("Sistema de Gestion de Bases de Datos")
     root.geometry("1000x700")
     root.minsize(800, 600)
+    root.attributes('-zoomed', True)
 
     ThemeManager.set_theme("light")
     ThemeManager.configure_ttk_styles()
