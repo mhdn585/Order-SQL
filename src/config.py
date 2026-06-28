@@ -14,23 +14,9 @@ MIN_TABLES = 1
 MAX_TABLES = 10
 
 DATA_TYPES = [
-    "INTEGER",
-    "BIGINT",
-    "SMALLINT",
-    "DECIMAL",
-    "NUMERIC",
-    "REAL",
-    "DOUBLE PRECISION",
     "VARCHAR",
-    "CHAR",
-    "TEXT",
-    "DATE",
-    "TIME",
-    "TIMESTAMP",
-    "BOOLEAN",
-    "UUID",
-    "JSON",
-    "JSONB"
+    "REAL",
+    "INTEGER"
 ]
 
 DEFAULT_COLUMNS = [
